@@ -12,10 +12,13 @@ conn.execute("""
     CREATE TABLE IF NOT EXISTS shifts(
         id INTEGER PRIMARY KEY,
         shift_date TEXT NOT NULL,
+        shift_type TEXT NOT NULL,
+        job_code TEXT NOT NULL,
         shift_hours REAL NOT NULL,
         cash_tips REAL NOT NULL,
         card_tips REAL NOT NULL,
-        total_sales REAL NOT NULL
+        total_sales REAL NOT NULL,
+        UNIQUE(shift_date, shift_type, job_code)
     )
 """)
 
