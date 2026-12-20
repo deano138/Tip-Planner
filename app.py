@@ -16,6 +16,8 @@ cash_tips = st.number_input("Cash tips ($)", min_value=0.0, step=1.0)
 
 card_tips = st.number_input("Card tips ($)", min_value=0.0, step=1.0)
 
+total_sales = st.number_input("Total sales ($)", min_value=0.0, step=1.0)
+
 shift_hours = hours+minutes/60
 
 st.write(f"shift length: {shift_hours:.2f} hours")
@@ -31,5 +33,9 @@ if shift_hours > 0:
     st.write(f"Tip rate: ${hourly_rate:.2f}/hr")
 
 else:
-    
+
     st.write("Enter your hours to see your hourly rate.")
+
+if total_sales > 0:
+    tip_pct = total_tips / total_sales
+    st.write(f"Tip percentage: {tip_pct:.1%}")
