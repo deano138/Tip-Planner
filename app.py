@@ -83,3 +83,33 @@ saved = pd.read_sql_query("SELECT * FROM shifts ORDER BY shift_date DESC", conn)
 
 st.dataframe(saved)
 
+st.header("weekly totals")
+
+weekly = pd.read_sql_query("""
+    SELECT strftime('%Y-%W', shift_date) AS week,
+        COUNT(*) AS shifts,
+        ROUND(SUM(cash_tips + card_tips), 2) AS total_tips,
+        ROUND(SUM(shift_hours), 2) AS total_hours,
+        ROUND(SUM(cash_tips + card_tips) / SUM(shift_hours), 2) AS tip_rate
+    FROM shifts
+    GROUP BY week
+    ORDER BY week DESC
+""", conn)
+
+st.dataframe(weekly)
+
+st.header("Monthly totals")
+
+monthly = pd.read_sql_query("""
+    SELECT strftime('%Y-%m', shift_date) AS month,
+        COUNT(*) AS shifts,
+        ROUND(SUM(cash_tips + card_tips), 2) AS total_tips,
+        ROUND(SUM(shift_hours), 2) AS total_hours,
+        ROUND(SUM(cash_tips + card_tips) / SUM(shift_hours), 2) AS tip_rate
+    FROM shifts
+    GROUP BY month
+    ORDER BY month DESC
+""", conn)
+
+st.dataframe(monthly)
+
