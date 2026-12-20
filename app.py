@@ -8,7 +8,7 @@ st.header("Log a shift")
 
 shift_date = st.date_input("Date")
 
-hours = st.number_input("Hours worked", min_value=0, max_value=24, step =1, )
+hours = st.number_input("Hours worked", min_value=0, max_value=24, step=1)
 
 minutes = st.number_input("Minutes", min_value=0, max_value=59, step=1)
 
@@ -20,7 +20,7 @@ total_sales = st.number_input("Total sales ($)", min_value=0.0, step=1.0)
 
 shift_hours = hours+minutes/60
 
-st.write(f"shift length: {shift_hours:.2f} hours")
+st.write(f"Shift length: {shift_hours:.2f} hours")
 
 total_tips = cash_tips + card_tips
 
@@ -37,5 +37,7 @@ else:
     st.write("Enter your hours to see your hourly rate.")
 
 if total_sales > 0:
+
     tip_pct = total_tips / total_sales
+
     st.write(f"Tip percentage: {tip_pct:.1%}")
