@@ -1,5 +1,26 @@
 import streamlit as st
 
+import sqlite3
+
+import pandas as pd
+
+
+
+conn = sqlite3.connect("tips.db")
+
+conn.execute("""
+    CREATE TABLE IF NOT EXISTS shifts(
+        id INTEGER PRIMARY KEY,
+        shift_date TEXT NOT NULL,
+        shift_hours REAL NOT NULL,
+        cash_tips REAL NOT NULL,
+        card_tips REAL NOT NULL,
+        total_sales REAL NOT NULL
+    )
+""")
+
+conn.commit()
+
 st.title("Tip Income Planner")
 
 st.write("Hello! Let's track some money.")
@@ -41,3 +62,24 @@ if total_sales > 0:
     tip_pct = total_tips / total_sales
 
     st.write(f"Tip percentage: {tip_pct:.1%}")
+
+if st.button("Save shift"):
+
+    conn.execute(
+
+        "INSERT INTO shifts (shift_date, shift_hours, cash_tips, card_tips, total_sales) VALUES(?,?,?,?,?)",
+
+        (str(shift_date), shift_hours, cash_tips, card_tips, total_sales),
+
+    )
+
+    conn.commit()
+
+    st.success("Shift saved!")
+
+st.header("Saved shifts")
+
+saved = pd.read_sql_query("SELECT * FROM shifts ORDER BY shift_date DESC", conn)
+
+st.dataframe(saved)
+
